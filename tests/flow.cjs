@@ -14,6 +14,10 @@ const pdfPromise=page.waitForEvent('download');await page.getByRole('button',{na
 const downloadPromise=page.waitForEvent('download'); await page.getByRole('button',{name:'Baixar respostas (.txt)',exact:true}).click(); const download=await downloadPromise; assert.ok(download.suggestedFilename().endsWith('.txt'));
 assert.equal(requests.filter(r=>r.method()!=='GET').length,0); assert.deepEqual(errors,[]);
 await page.screenshot({path:`/tmp/briefing-${width}.png`,fullPage:true});
+const sendButton=page.getByRole('button',{name:'Enviar PDF por e-mail',exact:true});
+if(await sendButton.count()){await sendButton.click();assert.ok((await page.locator('#status').innerText()).includes('Marque a autorização'));await page.getByLabel('Autorizo o envio').check();let posted;
+await context.route('https://script.google.com/macros/s/**/exec',async route=>{posted=route.request();await route.fulfill({status:200,contentType:'text/html',body:'<h1>Confirmação simulada para teste de interface</h1>'});});
+const popupPromise=page.waitForEvent('popup');await sendButton.click();const popup=await popupPromise;await popup.waitForLoadState();assert.equal(posted.method(),'POST');const payload=JSON.parse(new URLSearchParams(posted.postData()).get('payload'));assert.equal(payload.sections.flatMap(s=>s.questions).length,25);assert.equal(payload.name,'Responsável de teste');assert.equal(new URL(posted.url()).search,'');await popup.close();const firstPayload=posted.postData();const retryPromise=page.waitForEvent('popup');await sendButton.click();const retry=await retryPromise;await retry.waitForLoadState();assert.equal(posted.postData(),firstPayload,'Uma tentativa idêntica deve manter o mesmo conteúdo para deduplicação');await retry.close();console.log('PASS UI: autorização obrigatória e envio das 25 respostas por POST em nova aba');}
 page.on('dialog',d=>d.accept());await page.reload(); assert.equal(await page.getByLabel('Seu nome').inputValue(),'');
 await context.close(); console.log(`PASS ${width}px: 25 respostas, revisão, edição, download, sem envio automático ou persistência`); }
 await browser.close(); })().catch(e=>{console.error(e);process.exit(1)});

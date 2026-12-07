@@ -6,11 +6,13 @@ Formulário estático responsivo. Link: https://sitesavanc.github.io/briefings/
 
 O padrão é `config/urban-gastro.json`. Para outro cliente, duplique o JSON, altere id, empresa, endereço, perguntas/opções e use `?cliente=nome-do-arquivo` (sem `.json`). Nunca inclua respostas, senhas, informações de negociação ou dados financeiros reais nesses arquivos públicos.
 
-A interface atual tem quatro temas e 25 perguntas. Para mudar a quantidade de etapas ou perguntas, ajuste também o controle de etapas/progresso em `assets/app.js`. Para reutilizar o envio, cadastre o novo cliente no validador do Apps Script: ele aceita apenas Urban Gastro por padrão. O destinatário real é fixado no backend, não pelo JSON.
+Etapas, perguntas e progresso são calculados automaticamente a partir do JSON. Para reutilizar o envio, cadastre o novo cliente no validador do Apps Script: ele aceita apenas Urban Gastro por padrão. O destinatário real é fixado no backend, não pelo JSON.
 
 ## Respostas e privacidade
 
 Sem rastreadores, cookies ou armazenamento local. Respostas ficam em memória na aba e são perdidas ao recarregar/fechar. Elas nunca são enviadas para o GitHub. Só o cliente inicia o envio/compartilhamento após revisar. O formulário permite baixar PDF/TXT, copiar e compartilhar pelo sistema quando disponível. `mailto:` não anexa arquivos.
+
+O Apps Script está implantado (versão 1), autorizado para envio de e-mails e conectado ao JSON da Urban Gastro. Teste de integração com dados fictícios aceito pelo Google em 07/12/2026; recebimento na caixa de destino não inspecionado.
 
 Com o Apps Script implantado, o botão Enviar abre a confirmação do servidor em outra aba. Não há promessa de sucesso apenas porque a solicitação foi iniciada. O PDF é gerado e anexado pelo backend; não é salvo no Drive ou em planilha. Google processa o envio e o provedor de e-mail recebe o PDF. A conta remetente pode manter registros de envio segundo as políticas do Google. O endpoint público aceita até 20 envios/dia e usa deduplicação curta. Não substitui um sistema com autenticação e proteção forte contra abuso.
 
