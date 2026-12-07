@@ -1,0 +1,425 @@
+{
+  "id": "urban-gastro",
+  "version": 1,
+  "company": "Urban Gastro",
+  "address": "Rua Monte Castelo, 523 · Tarumã",
+  "recipient": "peretti.luan@hotmail.com",
+  "sections": [
+    {
+      "id": "financeiro",
+      "title": "Financeiro",
+      "intro": "Uma visão dos números para planejar um investimento que faça sentido.",
+      "questions": [
+        {
+          "id": "faturamento",
+          "label": "Qual é o faturamento mensal aproximado?",
+          "options": [
+            "Até R$ 15 mil",
+            "De R$ 15 mil a R$ 30 mil",
+            "De R$ 30 mil a R$ 50 mil",
+            "De R$ 50 mil a R$ 100 mil",
+            "Acima de R$ 100 mil",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "equilibrio",
+          "label": "Quanto o restaurante precisa faturar por mês para cobrir os custos?",
+          "options": [
+            "Até R$ 15 mil",
+            "De R$ 15 mil a R$ 30 mil",
+            "De R$ 30 mil a R$ 50 mil",
+            "De R$ 50 mil a R$ 100 mil",
+            "Acima de R$ 100 mil",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "É o ponto de equilíbrio: o valor necessário para pagar a operação.",
+          "placeholder": ""
+        },
+        {
+          "id": "ticket",
+          "label": "Quanto cada cliente costuma gastar por visita?",
+          "options": [
+            "Até R$ 25",
+            "De R$ 26 a R$ 40",
+            "De R$ 41 a R$ 60",
+            "De R$ 61 a R$ 90",
+            "Acima de R$ 90",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "margem",
+          "label": "Quanto sobra das vendas após os custos variáveis?",
+          "options": [
+            "Até 20%",
+            "De 21% a 35%",
+            "De 36% a 50%",
+            "Acima de 50%",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "Considere ingredientes, embalagens, taxas e impostos sobre a venda, antes dos custos fixos. Uma estimativa é suficiente.",
+          "placeholder": ""
+        },
+        {
+          "id": "clientes",
+          "label": "Quantos clientes são atendidos por dia, em média?",
+          "options": [
+            "Até 20",
+            "De 21 a 40",
+            "De 41 a 70",
+            "De 71 a 100",
+            "Mais de 100",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "verba",
+          "label": "Quanto pode investir por mês em anúncios?",
+          "options": [
+            "Até R$ 500",
+            "De R$ 501 a R$ 1.000",
+            "De R$ 1.001 a R$ 1.500",
+            "De R$ 1.501 a R$ 2.500",
+            "Acima de R$ 2.500",
+            "Ainda preciso definir",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "Considere apenas a verba paga às plataformas de anúncios.",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "id": "operacao",
+      "title": "Operação",
+      "intro": "Vamos entender a rotina e onde existe espaço para receber mais clientes.",
+      "questions": [
+        {
+          "id": "horarios",
+          "label": "Em quais dias e horários o restaurante funciona?",
+          "options": [],
+          "type": "text",
+          "hint": "",
+          "placeholder": "Ex.: terça a domingo, das 11h às 15h e das 18h às 23h."
+        },
+        {
+          "id": "capacidade",
+          "label": "Quantos clientes podem ser atendidos ao mesmo tempo?",
+          "options": [
+            "Até 20 pessoas",
+            "De 21 a 40 pessoas",
+            "De 41 a 70 pessoas",
+            "De 71 a 100 pessoas",
+            "Mais de 100 pessoas",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "ociosidade",
+          "label": "Quando o movimento costuma ser menor?",
+          "options": [
+            "Segunda a quinta no almoço",
+            "Segunda a quinta à noite",
+            "Sexta-feira",
+            "Sábado",
+            "Domingo",
+            "Ainda não identifiquei",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "Marque todas as opções que se aplicam e detalhe os horários nas observações.",
+          "placeholder": ""
+        },
+        {
+          "id": "foco",
+          "label": "Quais momentos ou serviços você quer fortalecer?",
+          "options": [
+            "Almoço",
+            "Jantar",
+            "Happy hour",
+            "Delivery",
+            "Retirada no balcão",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "estacionamento",
+          "label": "Como funciona o estacionamento?",
+          "options": [
+            "Estacionamento próprio gratuito",
+            "Estacionamento próprio pago",
+            "Convênio com estacionamento",
+            "Vagas na rua",
+            "Não há opção próxima",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "vr",
+          "label": "Quais formas de pagamento são aceitas?",
+          "options": [
+            "Dinheiro / Pix",
+            "Cartão de débito",
+            "Cartão de crédito",
+            "Vale-refeição",
+            "Vale-alimentação",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "Se aceitar benefícios, informe as bandeiras nas observações.",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "id": "produtos",
+      "title": "Produtos e público",
+      "intro": "O que torna o Urban Gastro uma boa escolha para quem está por perto?",
+      "questions": [
+        {
+          "id": "mais-vendidos",
+          "label": "Quais são os pratos ou produtos mais vendidos?",
+          "options": [],
+          "type": "text",
+          "hint": "",
+          "placeholder": "Liste até 3 itens. Se ainda não souber, escreva “não sei”."
+        },
+        {
+          "id": "maior-margem",
+          "label": "Quais pratos ou produtos deixam a melhor margem?",
+          "options": [],
+          "type": "text",
+          "hint": "",
+          "placeholder": "Liste os itens mais rentáveis ou escreva “não sei”."
+        },
+        {
+          "id": "diferencial",
+          "label": "Quais são os principais diferenciais do restaurante?",
+          "options": [
+            "Sabor e qualidade",
+            "Preço / custo-benefício",
+            "Atendimento",
+            "Ambiente",
+            "Rapidez",
+            "Localização",
+            "Variedade",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "mudancas",
+          "label": "Quais mudanças ou novidades devem ser comunicadas?",
+          "options": [
+            "Cardápio",
+            "Ambiente / estrutura",
+            "Atendimento",
+            "Horários",
+            "Promoções / combos",
+            "Gestão / equipe",
+            "Nenhuma no momento",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "publico",
+          "label": "Quem mais frequenta ou você deseja atrair?",
+          "options": [
+            "Moradores da região",
+            "Pessoas que trabalham por perto",
+            "Famílias",
+            "Casais",
+            "Grupos de amigos",
+            "Estudantes",
+            "Clientes de delivery",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "Nas observações, diferencie o público atual do público que deseja conquistar.",
+          "placeholder": ""
+        },
+        {
+          "id": "escolha",
+          "label": "Por que um cliente escolheria o Urban Gastro?",
+          "options": [
+            "Qualidade da comida",
+            "Preço justo",
+            "Proximidade",
+            "Experiência / ambiente",
+            "Bom atendimento",
+            "Praticidade",
+            "Indicação de conhecidos",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "id": "canais",
+      "title": "Presença digital",
+      "intro": "Como as pessoas encontram o restaurante e quais materiais já estão disponíveis?",
+      "questions": [
+        {
+          "id": "meta",
+          "label": "Como está o acesso ao Instagram, Facebook e Meta Business?",
+          "options": [
+            "Tenho acesso a tudo",
+            "Tenho acesso ao Instagram e Facebook, mas não ao Business",
+            "Só tenho acesso ao Instagram",
+            "Os acessos estão com outra pessoa",
+            "Ainda não configurei",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "Não informe senhas nem códigos de acesso neste formulário.",
+          "placeholder": ""
+        },
+        {
+          "id": "anuncios",
+          "label": "O restaurante já investiu em anúncios?",
+          "options": [
+            "Nunca anunciou",
+            "Já anunciou no Instagram / Facebook",
+            "Já anunciou no Google",
+            "Já anunciou nas duas plataformas",
+            "Anunciou, mas não tenho os dados",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "google",
+          "label": "Como está o Perfil da Empresa no Google?",
+          "options": [
+            "Verificado e com acesso",
+            "Existe, mas não tenho acesso",
+            "Existe, mas precisa ser atualizado",
+            "Ainda não existe",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "single",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "avaliacoes",
+          "label": "Há avaliações negativas que precisam de atenção?",
+          "options": [
+            "Não identifiquei",
+            "Sim, sobre atendimento",
+            "Sim, sobre comida",
+            "Sim, sobre preço",
+            "Sim, sobre demora",
+            "Sim, sobre ambiente",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "Se souber, detalhe os temas e o que já foi feito. Evite nomes ou dados de clientes.",
+          "placeholder": ""
+        },
+        {
+          "id": "midia",
+          "label": "Quais fotos e vídeos atuais estão disponíveis?",
+          "options": [
+            "Fotos dos pratos",
+            "Fotos do ambiente",
+            "Vídeos dos pratos",
+            "Vídeos do ambiente / equipe",
+            "Podemos produzir novos materiais",
+            "Ainda não temos materiais",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "",
+          "placeholder": ""
+        },
+        {
+          "id": "cardapio",
+          "label": "Como o cliente acessa o cardápio e faz contato?",
+          "options": [
+            "Cardápio digital com link",
+            "Cardápio em PDF / imagens",
+            "WhatsApp Business",
+            "Link na bio do Instagram",
+            "Aplicativo de delivery",
+            "Telefone",
+            "Somente presencial",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "Você pode incluir os links e o WhatsApp comercial no complemento da resposta.",
+          "placeholder": ""
+        },
+        {
+          "id": "atribuicao",
+          "label": "Como vocês identificam de onde vêm os clientes?",
+          "options": [
+            "Perguntamos no atendimento",
+            "Links ou cupons específicos",
+            "Relatórios do WhatsApp / delivery",
+            "Sistema de vendas / CRM",
+            "Ainda não acompanhamos",
+            "Não sei informar",
+            "Outro"
+          ],
+          "type": "multi",
+          "hint": "",
+          "placeholder": ""
+        }
+      ]
+    }
+  ]
+}

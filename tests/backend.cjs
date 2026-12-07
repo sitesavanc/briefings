@@ -1,0 +1,10 @@
+const vm=require('node:vm'), fs=require('node:fs'), assert=require('node:assert/strict');
+const config=JSON.parse(fs.readFileSync('config/urban-gastro.json'));
+let sent=[],stored={};
+const context={console,LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},HtmlService:{createHtmlOutput:html=>({html,setTitle(){return this;}})},Utilities:{formatDate:()=> '2026-12-07',base64Encode:()=> 'fingerprint',computeDigest:()=>[1],DigestAlgorithm:{SHA_256:'sha256'},newBlob:(html)=>({getAs:()=>({setName:name=>({html,name})})})},MimeType:{PDF:'application/pdf'},MailApp:{getRemainingDailyQuota:()=>99,sendEmail:m=>sent.push(m)},PropertiesService:{getScriptProperties:()=>({getProperty:k=>stored[k],setProperties:p=>Object.assign(stored,p)})},CacheService:{getScriptCache:()=>({get:()=>null,put(){}})}};
+vm.createContext(context);vm.runInContext(fs.readFileSync('backend/Code.gs','utf8'),context);
+assert.match(context.doPost({parameter:{payload:'bad'}}).html,/Não foi possível enviar/);assert.equal(sent.length,0);
+const r={client:config.id,company:config.company,address:config.address,name:'Teste <script>alert(1)</script>',role:'Teste',recipient:'attacker@example.com',sections:config.sections.map(s=>({title:s.title,notes:'Teste fictício',questions:s.questions.map(q=>({question:q.label,answer:'Resposta fictícia'}))}))};
+let result=context.doPost({parameter:{payload:JSON.stringify(r),startedAt:String(Date.now()-10000)}});assert.match(result.html,/Briefing encaminhado/);assert.equal(sent.length,1);assert.equal(sent[0].to,'peretti.luan@hotmail.com');assert.ok(sent[0].attachments[0].html.includes('&lt;script&gt;'));assert.ok(!sent[0].attachments[0].html.includes('<script>'));
+r.sections[0].questions.pop();context.doPost({parameter:{payload:JSON.stringify(r),startedAt:String(Date.now()-10000)}});assert.equal(sent.length,1);
+assert.deepEqual(Object.keys(stored).sort(),['count','day']);console.log('PASS backend: destinatário fixo, PDF anexado, escape HTML, rejeição de respostas incompletas e ausência de persistência das respostas');
